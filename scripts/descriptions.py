@@ -43,7 +43,9 @@ def export():
 
 def import_():
     prints = json.loads(JSON.read_text())
-    rows = {r["id"].strip(): r for r in csv.DictReader(CSV.open(encoding="utf-8-sig"))}
+    text = CSV.read_text(encoding="utf-8-sig")
+    delimiter = ";" if text.splitlines()[0].count(";") > text.splitlines()[0].count(",") else ","  # Numbers/Excel in EU locales use ;
+    rows = {r["id"].strip(): r for r in csv.DictReader(text.splitlines(), delimiter=delimiter)}
     changed = 0
     for p in prints:
         r = rows.get(key(p))

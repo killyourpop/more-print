@@ -79,7 +79,7 @@ function renderReceipt() {
   }
   const years = prints.map((p) => p.year).filter(Boolean);
   if (years.length) $("receipt-date").textContent = `${Math.min(...years)} → today`;
-  $("receipt-total").textContent = `${count(prints)} prints since 13`;
+  $("receipt-total").textContent = `${count(prints)} samples`;
 }
 
 function receiptRow(qty, item, status, note) {
