@@ -45,7 +45,8 @@ prints.json, one entry per print, order in the JSON = order on the page:
   "type": "poster", "description": "", "tags": [] }
 - Missing layout fields get defaults: colSpan = old "span" or 1, rowSpan = 1,
   scale = by format (A0 .96, A1 .9, A2 .84, A3 .76, A4 .68, A5 .6; SCALE in main.js).
-- "source" is the path inside /raw. "type" is poster | flyer | editorial | merch (receipt line items).
+- "source" is the path inside /raw. "type" is poster | flyer | editorial | stationery | packaging | merch
+  (receipt line items, TYPES in main.js). No limit on the number of prints.
 - "year" can be null (hidden on the page).
 
 ## assets

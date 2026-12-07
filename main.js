@@ -9,7 +9,8 @@ const LINKS = {
 const SCALE = { A0: 0.96, A1: 0.9, A2: 0.84, A3: 0.76, A4: 0.68, A5: 0.6 };
 
 // receipt line items, in this order (from each print's "type")
-const TYPES = [["poster", "posters"], ["flyer", "flyers"], ["editorial", "editorial"], ["merch", "merch"]];
+const TYPES = [["poster", "posters"], ["flyer", "flyers"], ["editorial", "editorial"],
+  ["stationery", "stationery"], ["packaging", "packaging"], ["merch", "merch"]];
 
 // edit mode only with ?edit in the URL; visitors never load any of it
 const EDIT = new URLSearchParams(location.search).has("edit");

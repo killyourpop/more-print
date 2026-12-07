@@ -53,6 +53,40 @@
     ]
   },
   {
+    "file": "13-collage.webp",
+    "source": "collage/collage_poire 1.png",
+    "title": "Collage",
+    "year": null,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "poster",
+    "description": "Cut-and-paste collage on paper.",
+    "tags": [
+      "collage",
+      "handmade"
+    ]
+  },
+  {
+    "file": "14-cover.webp",
+    "source": "cover /IMG_0754.JPG",
+    "title": "Kiss me before you go",
+    "year": null,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "editorial",
+    "description": "Hand-drawn cover artwork.",
+    "tags": [
+      "cover",
+      "drawing"
+    ]
+  },
+  {
     "file": "04-la-poste-2050.webp",
     "source": "la poste future lab A1/A0 GROUPE 2 - LA POSTE.pdf",
     "title": "T'es où en 2050 ?",
@@ -89,6 +123,59 @@
     ]
   },
   {
+    "file": "15-la-poste-tasse.webp",
+    "source": "la poste poster/la poste_poster.png",
+    "title": "Alors ? On boit la tasse ?",
+    "year": 2018,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "poster",
+    "description": "Poster for La Poste Solutions Business.",
+    "tags": [
+      "type",
+      "La Poste"
+    ]
+  },
+  {
+    "file": "16-la-poste-report.gif",
+    "source": "la poste print report/rapport-stage-sna-flipthrough.gif",
+    "title": "Rapport de stage",
+    "year": 2018,
+    "format": "A5",
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.6,
+    "type": "editorial",
+    "description": "Printed internship report, A5, shown as a flip-through.",
+    "tags": [
+      "A5",
+      "editorial",
+      "La Poste"
+    ]
+  },
+  {
+    "file": "17-capc-kids.gif",
+    "source": "capc kids map mixed format/capc-kids-depliant.gif",
+    "title": "CAPC kids",
+    "year": 2018,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "editorial",
+    "description": "Folded map leaflet for young visitors of CAPC Bordeaux.",
+    "tags": [
+      "leaflet",
+      "illustration",
+      "CAPC"
+    ]
+  },
+  {
     "file": "06-pole-emploi.webp",
     "source": "pole emploi poster/A0 - N1 SATISFACTION VECTO.pdf",
     "title": "Facilitation",
@@ -104,6 +191,92 @@
       "A0",
       "vector",
       "Pôle emploi"
+    ]
+  },
+  {
+    "file": "18-pole-emploi-competences.webp",
+    "source": "pole emploi poster/A0 - N3 QUELLES COMPETENCES (VECTO).pdf",
+    "title": "Quelles compétences ?",
+    "year": 2019,
+    "format": "A0",
+    "orientation": "portrait",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.96,
+    "type": "poster",
+    "description": "Second A0 poster in the series for Pôle emploi's L'Ampli programme.",
+    "tags": [
+      "A0",
+      "vector",
+      "Pôle emploi"
+    ]
+  },
+  {
+    "file": "19-pole-emploi-card.gif",
+    "source": "pole emploi business card/carte-lampli-flip-v2.gif",
+    "title": "L'Ampli business card",
+    "year": 2019,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "stationery",
+    "description": "Business card for Pôle emploi's L'Ampli programme.",
+    "tags": [
+      "business card",
+      "Pôle emploi"
+    ]
+  },
+  {
+    "file": "20-the-conference.webp",
+    "source": "the conference/Untitled_Artwork 1.jpg",
+    "title": "The conference",
+    "year": null,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "poster",
+    "description": "Poster with hand-lettered title over event photography.",
+    "tags": [
+      "lettering",
+      "photo"
+    ]
+  },
+  {
+    "file": "21-storvix-invite.webp",
+    "source": "storvix event/INVITE LUND 17TH SEPT.001.jpeg",
+    "title": "Storvix invite",
+    "year": 2021,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "flyer",
+    "description": "Invitation for a Storvix networking event at Ideon Science Park, Lund.",
+    "tags": [
+      "invite",
+      "Storvix"
+    ]
+  },
+  {
+    "file": "22-storvix-sticker.webp",
+    "source": "storvix aire sticker mixed format/spare kit sticker 1.png",
+    "title": "Spare kit sticker",
+    "year": null,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "merch",
+    "description": "Product sticker for Storvix.",
+    "tags": [
+      "sticker",
+      "Storvix"
     ]
   },
   {
@@ -162,6 +335,77 @@
     ]
   },
   {
+    "file": "23-zug.webp",
+    "source": "zug climate tech A3 /ZuG_Climate Pad_Poster_V.1.pdf",
+    "title": "Climate Launchpad",
+    "year": null,
+    "format": "A3",
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.76,
+    "type": "poster",
+    "description": "Event poster for Climate Launchpad at Zukunft.Gründen, Nürtingen.",
+    "tags": [
+      "A3",
+      "type",
+      "ZuG"
+    ]
+  },
+  {
+    "file": "24-bv-hero.webp",
+    "source": "bv sustainability hero A3/A4 - 29.png",
+    "title": "How to be a sustainability hero",
+    "year": null,
+    "format": "A3",
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.76,
+    "type": "poster",
+    "description": "Event poster for the beVisioneers community.",
+    "tags": [
+      "A3",
+      "illustration",
+      "beVisioneers"
+    ]
+  },
+  {
+    "file": "25-bv-flag.webp",
+    "source": "bv flag/FLAG_BV_100x80.png",
+    "title": "beVisioneers flag",
+    "year": null,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "merch",
+    "description": "100 × 80 cm flag for the beVisioneers Copenhagen local hub.",
+    "tags": [
+      "100×80 cm",
+      "flag",
+      "beVisioneers"
+    ]
+  },
+  {
+    "file": "26-mashup.webp",
+    "source": "mashup/Techarena.png",
+    "title": "Mashup",
+    "year": null,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "poster",
+    "description": "Event graphic for Mashup's Stockholm networking night.",
+    "tags": [
+      "type",
+      "Mashup"
+    ]
+  },
+  {
     "file": "10-swap-toys.webp",
     "source": "gg stpnln A3/STPLN_POSTER_A2_CONFIRMED.jpg",
     "title": "Monthly swap toys at STPLN",
@@ -195,6 +439,130 @@
       "A1",
       "merch",
       "Latte Pappa"
+    ]
+  },
+  {
+    "file": "27-latte-pappa-welcome.webp",
+    "source": "latte pappa launch A3/welcome_poster.pdf",
+    "title": "Who's it for?",
+    "year": null,
+    "format": "A3",
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.76,
+    "type": "poster",
+    "description": "Launch poster for Latte Pappa: a free latte for that tired guy at daycare.",
+    "tags": [
+      "A3",
+      "type",
+      "Latte Pappa"
+    ]
+  },
+  {
+    "file": "28-oatly-box.gif",
+    "source": "oatly milk box  mixed format/ezgif.com-resize copy.gif",
+    "title": "The unofficial Oatly",
+    "year": null,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "packaging",
+    "description": "Milk carton redesign pitched to Oatly.",
+    "tags": [
+      "packaging",
+      "Oatly",
+      "pitch"
+    ]
+  },
+  {
+    "file": "29-gg-odet.webp",
+    "source": "gg house odet A3/ÖDET_POSTER_A3.pdf",
+    "title": "Swap toys at Ödet",
+    "year": null,
+    "format": "A3",
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.76,
+    "type": "poster",
+    "description": "Event poster for a Give Give toy swap at Ödet.",
+    "tags": [
+      "A3",
+      "illustration",
+      "Give Give"
+    ]
+  },
+  {
+    "file": "30-gg-card.gif",
+    "source": "gg business card/carte-givegive-flip.gif",
+    "title": "Give Give business card",
+    "year": null,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "stationery",
+    "description": "Business card for Give Give, co-founded by Ninon.",
+    "tags": [
+      "business card",
+      "Give Give"
+    ]
+  },
+  {
+    "file": "31-gg-stamp-card.webp",
+    "source": "gg stamp card mixed format/STAMP CARD#2_ENGLISH.png",
+    "title": "Sort, trade, play, repeat",
+    "year": null,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "stationery",
+    "description": "Loyalty stamp card for Give Give toy swaps.",
+    "tags": [
+      "stamp card",
+      "Give Give"
+    ]
+  },
+  {
+    "file": "32-gg-qr.webp",
+    "source": "gg scan print/INSTA_QR.png",
+    "title": "Ready?",
+    "year": null,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "stationery",
+    "description": "QR sign for Give Give events.",
+    "tags": [
+      "sign",
+      "QR",
+      "Give Give"
+    ]
+  },
+  {
+    "file": "33-gg-receipt.webp",
+    "source": "gg ticket mixed format/STPLN_XXL RECEIPT.png",
+    "title": "Because toys cost more than $$$",
+    "year": 2025,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "flyer",
+    "description": "Oversized receipt flyer tallying the real cost of a new toy, for a Give Give swap at STPLN.",
+    "tags": [
+      "receipt",
+      "type",
+      "Give Give"
     ]
   },
   {
