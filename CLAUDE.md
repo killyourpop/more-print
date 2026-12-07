@@ -19,7 +19,7 @@ MVP live with 8–12 prints; the rest gets added later through data only.
    description, tags ("film" tag gets highlighted). Prev/next, close, Esc, arrow keys. Full screen on mobile.
 4. coming soon: first cell (grid runs newest → oldest), grey fill, red rec dot, "nikita" by klément hucault.
    Cell labels show format · type · year (no title).
-5. footer: "let’s cook together" on one line; email, book a call, portfolio (LINKS at the top of main.js).
+5. footer: "let’s cook together" on one line; email, book a call, portfolio, letterboxd (LINKS at the top of main.js).
    Panel: plum background, pill-shaped tags in palette colours.
 
 ## interaction

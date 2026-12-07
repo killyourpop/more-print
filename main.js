@@ -3,6 +3,7 @@ const LINKS = {
   email: "hello@example.com", // TODO: your email
   call: "https://cal.com/ninon-moraw/ninon-x-interview",
   pitch: "https://pitch.com/v/takeaways_portfolio_moraw-ninon_bacon-46mi4r",
+  letterboxd: "https://letterboxd.com/ninonmoraw/",
 };
 
 // default "scale" when a print has none: an A5 sits smaller than an A0
@@ -67,6 +68,7 @@ function setupLinks() {
   $("link-email").href = "mailto:" + LINKS.email;
   for (const id of ["link-call", "receipt-call"]) $(id).href = LINKS.call;
   for (const id of ["link-pitch", "receipt-pitch"]) $(id).href = LINKS.pitch;
+  $("link-letterboxd").href = LINKS.letterboxd;
 }
 
 // ---------- 1. receipt ----------
