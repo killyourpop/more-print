@@ -37,6 +37,8 @@ init();
 
 async function init() {
   setupLinks();
+  document.fonts.ready.then(fitHeroType);
+  addEventListener("resize", fitHeroType);
   try {
     prints = (await (await fetch("prints.json")).json()).map(withDefaults);
   } catch (e) {
@@ -72,17 +74,32 @@ function renderReceipt() {
   const count = (list) => list.reduce((n, p) => n + filesOf(p).length, 0);
   for (const [type, label] of RECEIPT_TYPES) {
     const n = count(prints.filter((p) => p.type === type));
-    $("receipt-categories").append(receiptRow(String(n), label, "✓"));
+    const note = type === "poster" ? "incl. the car wash poster, age 13" : null;
+    $("receipt-categories").append(receiptRow(String(n), label, "✓", note));
   }
   const years = prints.map((p) => p.year).filter(Boolean);
   if (years.length) $("receipt-date").textContent = `${Math.min(...years)} → today`;
   $("receipt-total").textContent = `${count(prints)} prints since 13`;
 }
 
-function receiptRow(qty, item, status) {
+function receiptRow(qty, item, status, note) {
   const row = el("div", "r-row");
-  row.append(el("span", null, qty), el("span", null, item), el("span", null, status));
+  const name = el("span", null, item);
+  if (note) name.append(el("small", null, note));
+  row.append(el("span", null, qty), name, el("span", null, status));
   return row;
+}
+
+// hero type: the widest line fills the width with the same margin left and right
+function fitHeroType() {
+  const box = document.querySelector(".hero__type");
+  const lines = [...box.children];
+  box.style.fontSize = "100px";
+  const widest = Math.max(...lines.map((l) => l.getBoundingClientRect().width));
+  const margin = parseFloat(getComputedStyle(box).paddingLeft);
+  const size = (100 * (box.clientWidth - 2 * margin)) / widest;
+  box.style.fontSize = `${size}px`;
+  document.querySelector(".hero").style.setProperty("--type-size", `${size}px`);
 }
 
 // ---------- 2. grid ----------
@@ -123,9 +140,9 @@ function renderGrid() {
   // 4. now showing: first, since the grid runs from newest to oldest
   const soon = el("li", "cell cell--soon");
   const box = el("div", "soon");
-  const top = el("p");
-  top.append(el("span", "soon__dot"), "now showing");
-  box.append(top, el("p", "soon__big", "coming soon"), el("p", null, "a short film poster with Klement"));
+  const top = el("p", "soon__rec");
+  top.append(el("span", "soon__dot"), "coming soon");
+  box.append(top, el("p", "soon__big", "nikita"), el("p", null, "klément hucault"));
   soon.append(box);
   frag.append(soon);
 
@@ -143,7 +160,7 @@ function renderGrid() {
 
     const label = el("span", "print__label");
     label.setAttribute("aria-hidden", "true");
-    label.append(el("span", null, p.title), el("span", null, [p.format, p.year].filter(Boolean).join(" · ")));
+    label.textContent = [p.format, p.type, p.year].filter(Boolean).join(" · ");
 
     btn.append(art, label);
     btn.addEventListener("click", () => open(prints.indexOf(p), btn));

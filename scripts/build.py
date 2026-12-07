@@ -5,6 +5,8 @@ For each entry in prints.json:
   "source"  path inside /raw (png, jpg, pdf or gif), or a list of paths for a multi-image cell
   "file"    output name in /prints (e.g. "01-carwash.webp" or "04-tuning.gif"), or a list matching "source"
 
+  "trim"    optional, true = cut printer's crop marks and colour bars off the render
+
 Output:
   prints/<file>               full size for the side panel
                               pdf -> webp of page 1, png/jpg -> webp <= 1600px, gif -> copied as is
@@ -49,6 +51,23 @@ def prepare(im):
     return im.convert("RGB")
 
 
+def trim_marks(im):
+    """Cut printer's marks / colour bars: keep the rows and columns that are mostly not white."""
+    g = im.convert("L")
+    w, h = g.size
+    px = g.load()
+    step = max(1, min(w, h) // 400)
+    def inked(xs, ys):
+        n = sum(1 for x in xs for y in ys if px[x, y] < 235)
+        return n > 0.6 * len(xs) * len(ys)
+    xs_all, ys_all = range(0, w, step), range(0, h, step)
+    rows = [y for y in ys_all if inked(xs_all, [y])]
+    cols = [x for x in xs_all if inked([x], ys_all)]
+    if not rows or not cols:
+        return im
+    return im.crop((cols[0], rows[0], min(w, cols[-1] + step), min(h, rows[-1] + step)))
+
+
 def pdf_to_image(src):
     """Render page 1 of a PDF with macOS Quick Look (no extra installs needed)."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -70,7 +89,7 @@ def gif_thumb(src, dest):
                    duration=durations, loop=0, quality=70, method=4)
 
 
-def build(source, file):
+def build(source, file, trim=False):
     src = RAW / source
     full = OUT / file
     thumb = THUMBS / (Path(file).stem + ".webp")
@@ -84,6 +103,8 @@ def build(source, file):
     else:
         im = pdf_to_image(src) if ext == ".pdf" else Image.open(src)
         im = prepare(im)
+        if trim:
+            im = trim_marks(im)
         fit(im, FULL_MAX).save(full, "WEBP", quality=82, method=6)
         fit(im, THUMB_MAX).save(thumb, "WEBP", quality=78, method=6)
     return "ok"
@@ -97,7 +118,7 @@ def main():
         sources = p["source"] if isinstance(p["source"], list) else [p["source"]]
         for source, file in zip(sources, files):
             try:
-                print(f"{build(source, file):5} {file}")
+                print(f"{build(source, file, p.get('trim', False)):5} {file}")
             except Exception as e:  # keep going
                 print(f"FAIL  {file}  ({source}): {e}")
 

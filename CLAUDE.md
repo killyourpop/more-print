@@ -8,8 +8,8 @@ MVP live with 8–12 prints; the rest gets added later through data only.
 
 ## sections
 1. hero: layout after inspo 18b9a5f0…: huge stacked Neue Machina lines fill the background
-   ("more print / posters / flyers / editorial / merch / film", bleeding off the edges); a straight (0deg)
-   green receipt sits on the left with a margin, vertically centred. Receipt text is in index.html;
+   ("more print / posters / flyers / editorial / merch / film"); fitHeroType() sizes them so the widest
+   line has the same margin left and right. A straight (0deg) green receipt sits on the left, vertically centred. Receipt text is in index.html;
    category counts, "date [first year] → today" and the total are filled from prints.json
    (counted per image). Its "book a call" / "full portfolio" links open in a new tab.
 2. grid: light grey 4:5 cells, each print centered with a soft shadow. A cell spans 1–2 columns
@@ -17,8 +17,10 @@ MVP live with 8–12 prints; the rest gets added later through data only.
    No dense packing: JSON order is kept, so a 2-column cell at the end of a row leaves a gap.
 3. side panel: click a print → panel on the right with the print large, title, year,
    description, tags ("film" tag gets highlighted). Prev/next, close, Esc, arrow keys. Full screen on mobile.
-4. now showing: first cell (grid runs newest → oldest), "coming soon: a short film poster with Klement".
-5. footer: email, book a call, portfolio (LINKS at the top of main.js).
+4. coming soon: first cell (grid runs newest → oldest), grey fill, red rec dot, "nikita" by klément hucault.
+   Cell labels show format · type · year (no title).
+5. footer: "let’s cook together" on one line; email, book a call, portfolio (LINKS at the top of main.js).
+   Panel: plum background, pill-shaped tags in palette colours.
 
 ## interaction
 - hover: "paper flutter" (rotate 0 → -0.6deg → 0.4deg → 0, 1px vertical drift, 700ms ease-in-out,
@@ -38,7 +40,8 @@ Neue Machina (headlines), NeueBit Bold (receipt, labels, tags), DIN Pro (body).
 Self-hosted .woff2 in /fonts (scripts/fonts.py converts the installed .otf files).
 
 ## colors
-off-white #EFEDE6 · black #121212 · green #4AA56A (placeholder, swap for the deck hex) · cell grey #F2F2F2
+off-white #EFEDE6 · black #121212 · receipt green #52DC28 · panel plum #6D254E · rec red #C44D3F · cell grey #F2F2F2
+Palette for anything new: #2128E8 #6D254E #AFBFC3 #F0EDE9 #172124 #7BD94C #DDD6C9 #C44D3F #5035DE
 
 ## data
 prints.json, one entry per print, order in the JSON = order on the page:
@@ -46,6 +49,7 @@ prints.json, one entry per print, order in the JSON = order on the page:
   "format": "A4", "orientation": "portrait", "colSpan": 1, "rowSpan": 1, "scale": 0.68,
   "type": "poster", "description": "", "tags": [] }
 - "file"/"source" can be lists to put several images in one cell (e.g. a poster pair).
+- "trim": true cuts printer's crop marks off a PDF render (build script).
 - "x"/"y" shift the print inside its cell (% of the cell, default 0).
 - GIFs get no shadow; transparent PNGs keep their alpha and get a shape-following shadow.
 - Order: newest first.

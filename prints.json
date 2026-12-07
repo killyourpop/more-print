@@ -70,21 +70,20 @@
     ]
   },
   {
-    "file": "29-gg-odet.webp",
-    "source": "gg house odet A3/ÖDET_POSTER_A3.pdf",
-    "title": "Swap toys at Ödet",
+    "file": "13-collage.webp",
+    "source": "collage/collage_poire 1.png",
+    "title": "Collage",
     "year": null,
-    "format": "A3",
+    "format": null,
     "orientation": "portrait",
     "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.76,
+    "scale": 0.7,
     "type": "poster",
-    "description": "Event poster for a Give Give toy swap at Ödet.",
+    "description": "Cut-and-paste collage on paper.",
     "tags": [
-      "A3",
-      "illustration",
-      "Give Give"
+      "collage",
+      "handmade"
     ]
   },
   {
@@ -216,7 +215,8 @@
       "A3",
       "type",
       "ZuG"
-    ]
+    ],
+    "trim": true
   },
   {
     "file": "09-oatly.gif",
@@ -455,40 +455,6 @@
     ]
   },
   {
-    "file": "14-cover.webp",
-    "source": "cover /IMG_0754.JPG",
-    "title": "Kiss me before you go",
-    "year": null,
-    "format": null,
-    "orientation": "portrait",
-    "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.7,
-    "type": "editorial",
-    "description": "Hand-drawn cover artwork.",
-    "tags": [
-      "cover",
-      "drawing"
-    ]
-  },
-  {
-    "file": "13-collage.webp",
-    "source": "collage/collage_poire 1.png",
-    "title": "Collage",
-    "year": null,
-    "format": null,
-    "orientation": "portrait",
-    "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.7,
-    "type": "poster",
-    "description": "Cut-and-paste collage on paper.",
-    "tags": [
-      "collage",
-      "handmade"
-    ]
-  },
-  {
     "file": "03-bde.webp",
     "source": "bde poster/AFFICHE JAUNE.jpg",
     "title": "Votre nouvelle équipe BDE",
@@ -521,6 +487,23 @@
     "tags": [
       "A4",
       "linocut"
+    ]
+  },
+  {
+    "file": "14-cover.webp",
+    "source": "cover /IMG_0754.JPG",
+    "title": "Kiss me before you go",
+    "year": null,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "type": "editorial",
+    "description": "Hand-drawn cover artwork.",
+    "tags": [
+      "cover",
+      "drawing"
     ]
   },
   {
