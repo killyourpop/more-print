@@ -1,0 +1,7 @@
+.DS_Store
+.venv/
+# raw sources stay local (large); only built /prints ship
+raw
+posters:/
+miscelanious/
+inspo:/

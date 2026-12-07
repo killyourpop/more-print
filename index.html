@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>more print · Ninon Moraw</title>
+  <meta name="description" content="Print work by Ninon Moraw: posters, flyers, editorial and merch, from a hand-drawn car wash poster at 13 to today.">
+  <link rel="preload" href="fonts/NeueMachina-Ultrabold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/NeueBit-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1 class="hero__title" aria-label="more print">
+      <span aria-hidden="true">more</span>
+      <span aria-hidden="true">print</span>
+    </h1>
+
+    <aside class="receipt" aria-label="About">
+      <p class="receipt__head">*** more print ***</p>
+      <p class="receipt__meta"><span>receipt nº 0013</span><span id="receipt-date"></span></p>
+      <hr>
+      <p class="receipt__name">Ninon Moraw</p>
+      <p>print &amp; graphic designer</p>
+      <hr>
+      <ul class="receipt__items" id="receipt-items"></ul>
+      <hr>
+      <p class="receipt__total"><span>total</span><span id="receipt-total">…</span></p>
+      <hr>
+      <p class="receipt__foot">thank you for looking<br>please come again</p>
+      <p class="receipt__barcode" aria-hidden="true">||| || |||| | || ||| | ||||</p>
+    </aside>
+  </header>
+
+  <main>
+    <h2 class="visually-hidden">Prints</h2>
+    <ol class="grid" id="grid">
+      <!-- filled from prints.json by main.js -->
+    </ol>
+  </main>
+
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+    <div class="panel__bar">
+      <span class="panel__count" id="panel-count"></span>
+      <div class="panel__nav">
+        <button type="button" class="panel__btn" id="panel-prev" aria-label="Previous print">←</button>
+        <button type="button" class="panel__btn" id="panel-next" aria-label="Next print">→</button>
+        <button type="button" class="panel__btn" id="panel-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <figure class="panel__figure">
+      <img id="panel-img" alt="">
+    </figure>
+    <div class="panel__info">
+      <h2 class="panel__title" id="panel-title"></h2>
+      <p class="panel__year" id="panel-year"></p>
+      <p class="panel__desc" id="panel-desc"></p>
+      <ul class="panel__tags" id="panel-tags"></ul>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <footer class="footer">
+    <p class="footer__big">let's make<br>more print</p>
+    <ul class="footer__links">
+      <li><a id="link-email" href="#">email</a></li>
+      <li><a id="link-call" href="#" target="_blank" rel="noopener">book a call</a></li>
+      <li><a id="link-pitch" href="#" target="_blank" rel="noopener">portfolio</a></li>
+    </ul>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
