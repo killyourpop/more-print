@@ -111,24 +111,27 @@ body.is-locked { overflow: hidden; }
 .receipt__barcode { text-align: center; font-size: 34px; letter-spacing: -1px; margin-top: 8px !important; transform: scaleY(1.6); }
 
 /* ---------- 2. grid ---------- */
+main { container-type: inline-size; }
 .grid {
+  --cols: 2;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-auto-rows: calc(100cqw / var(--cols) * 1.25); /* every row = a 4:5 cell */
   background: var(--cell);
 }
-@media (min-width: 760px)  { .grid { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1180px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 760px)  { .grid { --cols: 3; } }
+@media (min-width: 1180px) { .grid { --cols: 4; } }
 
 .cell {
   position: relative;
-  aspect-ratio: 4 / 5;
+  grid-column: span min(var(--col-span, 1), var(--cols));
+  grid-row: span var(--row-span, 1);
   background: var(--cell);
   box-shadow: inset -1px -1px 0 var(--line);
 }
-.cell--span2 { grid-column: span 2; aspect-ratio: 8 / 5; }
 
 .print {
   position: absolute;
@@ -144,14 +147,16 @@ body.is-locked { overflow: hidden; }
 }
 .print:focus-visible { outline: 2px solid var(--black); outline-offset: -6px; }
 .print img {
-  /* --s comes from the print format (A5 small … A0 big) so relative scale is kept */
+  /* --s = how big the print sits in its cell ("scale" in prints.json) */
   max-width: calc(var(--s, .7) * 100%);
   max-height: calc(var(--s, .7) * 100%);
   width: auto;
   height: auto;
   object-fit: contain;
   box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 24px -8px rgba(0,0,0,.22);
-  transition: transform .25s ease;
+  transition:
+    scale .45s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .45s cubic-bezier(.22, 1, .36, 1);
 }
 .print__label {
   position: absolute;
@@ -162,20 +167,17 @@ body.is-locked { overflow: hidden; }
   font: 700 15px/1 var(--f-bit);
   text-transform: lowercase;
   color: #8a8a86;
+  transition: color .45s ease;
 }
 .print__label span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* hover: buzz + slight grow */
+/* hover: the print lifts off the wall (the paper flutter runs from main.js) */
 @media (hover: hover) {
-  .print:hover img { animation: buzz .15s steps(1) 1; transform: scale(1.03); }
+  .print:hover img {
+    scale: 1.02;
+    box-shadow: 0 3px 6px rgba(0,0,0,.08), 0 24px 44px -12px rgba(0,0,0,.30);
+  }
   .print:hover .print__label { color: var(--black); }
-}
-@keyframes buzz {
-  0%   { transform: scale(1.03) translate(2px, -1px); }
-  25%  { transform: scale(1.03) translate(-2px, 2px); }
-  50%  { transform: scale(1.03) translate(3px, 1px); }
-  75%  { transform: scale(1.03) translate(-1px, -2px); }
-  100% { transform: scale(1.03) translate(0, 0); }
 }
 
 /* fade in on scroll (only when JS is running) */
@@ -282,8 +284,64 @@ body.is-locked { overflow: hidden; }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .print:hover img { animation: none; }
+  .print:hover img { scale: none; } /* shadow change only */
   .js .cell { transform: none; transition: opacity .3s ease; }
   .panel { animation: none; }
   .soon__dot { animation: none; }
+}
+
+/* ---------- edit mode (?edit only) ---------- */
+.edit-controls { display: none; }
+.is-editing .edit-controls {
+  position: absolute;
+  z-index: 2;
+  top: 8px; left: 8px; right: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 8px;
+  background: rgba(239, 237, 230, .92);
+  border: 1px solid var(--black);
+  font: 700 14px/1 var(--f-bit);
+  text-transform: lowercase;
+}
+.edit-controls label { display: flex; align-items: center; gap: 6px; }
+.edit-controls input[type="range"] { width: 80px; accent-color: var(--black); }
+.edit-controls output { min-width: 2.6em; }
+.edit-seg { display: inline-flex; align-items: center; gap: 3px; }
+.edit-seg button {
+  min-width: 22px; height: 22px;
+  border: 1px solid var(--black);
+  background: transparent;
+  font: 700 14px/1 var(--f-bit);
+  cursor: pointer;
+}
+.edit-seg button[aria-pressed="true"] { background: var(--black); color: var(--off-white); }
+.is-editing .cell:not(.cell--soon) { cursor: grab; }
+.is-editing .cell:not(.cell--soon):hover { box-shadow: inset 0 0 0 2px var(--green); }
+.sortable-ghost { opacity: .35; }
+.sortable-chosen { cursor: grabbing; }
+
+.edit-bar {
+  position: fixed;
+  z-index: 8;
+  left: 16px; bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--black);
+  color: var(--off-white);
+  font: 700 17px/1 var(--f-bit);
+  text-transform: lowercase;
+}
+.edit-bar button {
+  padding: 7px 10px 6px;
+  border: 0;
+  background: var(--green);
+  color: var(--black);
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
 }

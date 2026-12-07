@@ -10,16 +10,26 @@ MVP live with 8–12 prints; the rest gets added later through data only.
 1. hero: off-white background, huge cropped headline "more print" (Neue Machina, black, bleeding
    off the edges like a type specimen). A green receipt card on top holding a short intro in NeueBit:
    name, role, line items, "total: x prints since 13" (counts come from prints.json).
-2. grid: light grey cells, each print centered with a soft shadow. portrait = 1 cell,
-   landscape or A1/A0 = 2 cells (span). Relative scale by format (SCALE in main.js).
+2. grid: light grey 4:5 cells, each print centered with a soft shadow. A cell spans 1–2 columns
+   and 1–2 rows (colSpan/rowSpan). How big the print sits in its cell = "scale" (0.6–1.0).
+   No dense packing: JSON order is kept, so a 2-column cell at the end of a row leaves a gap.
 3. side panel: click a print → panel on the right with the print large, title, year,
    description, tags ("film" tag gets highlighted). Prev/next, close, Esc, arrow keys. Full screen on mobile.
 4. now showing: last cell, "coming soon: a print with Klement".
 5. footer: email, book a call, portfolio (LINKS at the top of main.js).
 
 ## interaction
-- hover: 2–3px buzz (~150ms) + scale 1.03. No buzz with prefers-reduced-motion.
+- hover: "paper flutter" (rotate 0 → -0.6deg → 0.4deg → 0, 1px vertical drift, 700ms ease-in-out,
+  played once via the Web Animations API in main.js, never cut short), scale 1.02 and a deeper,
+  wider shadow over 450ms cubic-bezier(0.22, 1, 0.36, 1); eases back the same way on leave.
+  prefers-reduced-motion: shadow change only.
 - prints fade in on scroll.
+
+## edit mode (?edit in the URL)
+- Visitors never get it: the controls are only built and SortableJS (CDN) only loaded with ?edit.
+- Drag cells to reorder (the "now showing" cell stays last); per-cell scale slider and 1/2 toggles
+  for cols and rows; "export json" downloads prints.json in the current order.
+- Workflow: run a local server, open /?edit, arrange, export, replace prints.json, commit, push.
 
 ## type
 Neue Machina (headlines), NeueBit Bold (receipt, labels, tags), DIN Pro (body).
@@ -31,8 +41,10 @@ off-white #EFEDE6 · black #121212 · green #4AA56A (placeholder, swap for the d
 ## data
 prints.json, one entry per print, order in the JSON = order on the page:
 { "file": "01-carwash.webp", "source": "carwash/IMG_0758.JPG", "title": "", "year": 2005,
-  "format": "A4", "orientation": "portrait", "span": 1, "type": "poster",
-  "description": "", "tags": [] }
+  "format": "A4", "orientation": "portrait", "colSpan": 1, "rowSpan": 1, "scale": 0.68,
+  "type": "poster", "description": "", "tags": [] }
+- Missing layout fields get defaults: colSpan = old "span" or 1, rowSpan = 1,
+  scale = by format (A0 .96, A1 .9, A2 .84, A3 .76, A4 .68, A5 .6; SCALE in main.js).
 - "source" is the path inside /raw. "type" is poster | flyer | editorial | merch (receipt line items).
 - "year" can be null (hidden on the page).
 

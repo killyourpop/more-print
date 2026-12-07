@@ -6,10 +6,16 @@
     "year": 2005,
     "format": "A4",
     "orientation": "portrait",
-    "span": 1,
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.68,
     "type": "poster",
     "description": "Hand-drawn poster for a youth car-wash fundraiser, made at 13 with Klement. The first print, and the first collaboration.",
-    "tags": ["A4", "hand-drawn", "with Klement"]
+    "tags": [
+      "A4",
+      "hand-drawn",
+      "with Klement"
+    ]
   },
   {
     "file": "02-linogravure.webp",
@@ -18,10 +24,15 @@
     "year": 2015,
     "format": "A4",
     "orientation": "portrait",
-    "span": 1,
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.68,
     "type": "poster",
     "description": "Linocut, carved and printed by hand in red ink.",
-    "tags": ["A4", "linocut"]
+    "tags": [
+      "A4",
+      "linocut"
+    ]
   },
   {
     "file": "03-bde.webp",
@@ -30,10 +41,16 @@
     "year": 2017,
     "format": "A4",
     "orientation": "portrait",
-    "span": 1,
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.68,
     "type": "poster",
     "description": "Campaign poster introducing the new student union team.",
-    "tags": ["A4", "photo + type", "BDE"]
+    "tags": [
+      "A4",
+      "photo + type",
+      "BDE"
+    ]
   },
   {
     "file": "04-la-poste-2050.webp",
@@ -42,10 +59,16 @@
     "year": 2018,
     "format": "A1",
     "orientation": "portrait",
-    "span": 2,
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.9,
     "type": "poster",
     "description": "Large-format poster for La Poste's future lab, imagining the local post office in 2050.",
-    "tags": ["A1", "illustration", "La Poste"]
+    "tags": [
+      "A1",
+      "illustration",
+      "La Poste"
+    ]
   },
   {
     "file": "05-tuning.gif",
@@ -54,10 +77,16 @@
     "year": 2018,
     "format": "A3",
     "orientation": "portrait",
-    "span": 1,
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.76,
     "type": "poster",
     "description": "Exhibition poster for CAPC Bordeaux.",
-    "tags": ["A3", "3D + type", "CAPC"]
+    "tags": [
+      "A3",
+      "3D + type",
+      "CAPC"
+    ]
   },
   {
     "file": "06-pole-emploi.webp",
@@ -66,10 +95,16 @@
     "year": 2019,
     "format": "A0",
     "orientation": "portrait",
-    "span": 2,
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.96,
     "type": "poster",
     "description": "A0 poster for Pôle emploi's L'Ampli programme.",
-    "tags": ["A0", "vector", "Pôle emploi"]
+    "tags": [
+      "A0",
+      "vector",
+      "Pôle emploi"
+    ]
   },
   {
     "file": "07-survie.gif",
@@ -78,10 +113,16 @@
     "year": null,
     "format": "A5",
     "orientation": "landscape",
-    "span": 2,
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.6,
     "type": "editorial",
     "description": "Self-published A5 booklet, shown as a flip-through.",
-    "tags": ["A5", "editorial", "self-published"]
+    "tags": [
+      "A5",
+      "editorial",
+      "self-published"
+    ]
   },
   {
     "file": "08-kroki.webp",
@@ -90,10 +131,16 @@
     "year": null,
     "format": "A3",
     "orientation": "portrait",
-    "span": 1,
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.76,
     "type": "poster",
     "description": "Poster for a life drawing night in Malmö.",
-    "tags": ["A3", "drawing + type", "Kroki"]
+    "tags": [
+      "A3",
+      "drawing + type",
+      "Kroki"
+    ]
   },
   {
     "file": "09-oatly.gif",
@@ -102,10 +149,17 @@
     "year": null,
     "format": "A5",
     "orientation": "landscape",
-    "span": 2,
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.6,
     "type": "flyer",
     "description": "Postcard series pitched to Oatly.",
-    "tags": ["A5", "collage", "Oatly", "pitch"]
+    "tags": [
+      "A5",
+      "collage",
+      "Oatly",
+      "pitch"
+    ]
   },
   {
     "file": "10-swap-toys.webp",
@@ -114,10 +168,16 @@
     "year": null,
     "format": "A3",
     "orientation": "portrait",
-    "span": 1,
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.76,
     "type": "poster",
     "description": "Event poster for Give Give's monthly toy swap at STPLN, Malmö.",
-    "tags": ["A3", "illustration", "Give Give"]
+    "tags": [
+      "A3",
+      "illustration",
+      "Give Give"
+    ]
   },
   {
     "file": "11-latte-pappa-cap.gif",
@@ -126,10 +186,16 @@
     "year": null,
     "format": "A1",
     "orientation": "portrait",
-    "span": 2,
+    "colSpan": 2,
+    "rowSpan": 1,
+    "scale": 0.9,
     "type": "merch",
     "description": "Caps and campaign for Latte Pappa.",
-    "tags": ["A1", "merch", "Latte Pappa"]
+    "tags": [
+      "A1",
+      "merch",
+      "Latte Pappa"
+    ]
   },
   {
     "file": "12-degrowth.webp",
@@ -138,9 +204,15 @@
     "year": 2026,
     "format": "A3",
     "orientation": "portrait",
-    "span": 1,
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.76,
     "type": "poster",
     "description": "A little less buying, a lot more together. Poster for a degrowth community week.",
-    "tags": ["A3", "type", "degrowth"]
+    "tags": [
+      "A3",
+      "type",
+      "degrowth"
+    ]
   }
 ]
