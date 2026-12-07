@@ -1,16 +1,15 @@
-// ---------- links (TODO: fill in) ----------
+// ---------- links ----------
 const LINKS = {
   email: "hello@example.com", // TODO: your email
-  call: "#",                  // TODO: cal.com / calendly link
-  pitch: "#",                 // TODO: pitch.com portfolio link
+  call: "https://cal.com/ninon-moraw/ninon-x-interview",
+  pitch: "https://pitch.com/v/takeaways_portfolio_moraw-ninon_bacon-46mi4r",
 };
 
 // default "scale" when a print has none: an A5 sits smaller than an A0
 const SCALE = { A0: 0.96, A1: 0.9, A2: 0.84, A3: 0.76, A4: 0.68, A5: 0.6 };
 
-// receipt line items, in this order (from each print's "type")
-const TYPES = [["poster", "posters"], ["flyer", "flyers"], ["editorial", "editorial"],
-  ["stationery", "stationery"], ["packaging", "packaging"], ["merch", "merch"]];
+// receipt line items (from each print's "type"); counted per image, so a pair counts as 2
+const RECEIPT_TYPES = [["poster", "posters"], ["flyer", "flyers"], ["editorial", "editorial"], ["merch", "merch"]];
 
 // edit mode only with ?edit in the URL; visitors never load any of it
 const EDIT = new URLSearchParams(location.search).has("edit");
@@ -19,8 +18,10 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
 document.documentElement.classList.add("js");
 
 const $ = (id) => document.getElementById(id);
-const thumbOf = (p) => "prints/thumbs/" + p.file.replace(/\.\w+$/, ".webp");
-const fullOf = (p) => "prints/" + p.file;
+const filesOf = (p) => [].concat(p.file);
+const thumb = (f) => "prints/thumbs/" + f.replace(/\.\w+$/, ".webp");
+const full = (f) => "prints/" + f;
+const isGif = (f) => /\.gif$/i.test(f);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -55,33 +56,43 @@ function withDefaults(p) {
     colSpan: p.colSpan ?? p.span ?? 1,
     rowSpan: p.rowSpan ?? 1,
     scale: p.scale ?? SCALE[p.format] ?? 0.7,
+    x: p.x ?? 0,
+    y: p.y ?? 0,
   };
 }
 
 function setupLinks() {
   $("link-email").href = "mailto:" + LINKS.email;
-  $("link-call").href = LINKS.call;
-  $("link-pitch").href = LINKS.pitch;
+  for (const id of ["link-call", "receipt-call"]) $(id).href = LINKS.call;
+  for (const id of ["link-pitch", "receipt-pitch"]) $(id).href = LINKS.pitch;
 }
 
+// ---------- 1. receipt ----------
 function renderReceipt() {
-  const d = new Date();
-  $("receipt-date").textContent = [d.getDate(), d.getMonth() + 1, d.getFullYear()].map((n) => String(n).padStart(2, "0")).join(".");
-  const items = $("receipt-items");
-  for (const [type, label] of TYPES) {
-    const n = prints.filter((p) => p.type === type).length;
-    if (!n) continue;
-    const li = el("li");
-    li.append(el("span", null, label), el("span", null, "x" + n));
-    items.append(li);
+  const count = (list) => list.reduce((n, p) => n + filesOf(p).length, 0);
+  for (const [type, label] of RECEIPT_TYPES) {
+    const n = count(prints.filter((p) => p.type === type));
+    $("receipt-categories").append(receiptRow(String(n), label, "✓"));
   }
-  $("receipt-total").textContent = `${prints.length} prints since 13`;
+  const years = prints.map((p) => p.year).filter(Boolean);
+  if (years.length) $("receipt-date").textContent = `${Math.min(...years)} → today`;
+  $("receipt-total").textContent = `${count(prints)} prints since 13`;
 }
 
+function receiptRow(qty, item, status) {
+  const row = el("div", "r-row");
+  row.append(el("span", null, qty), el("span", null, item), el("span", null, status));
+  return row;
+}
+
+// ---------- 2. grid ----------
 function applyLayout(li, p) {
   li.style.setProperty("--col-span", p.colSpan);
   li.style.setProperty("--row-span", p.rowSpan);
-  li.querySelector(".print").style.setProperty("--s", p.scale);
+  const art = li.querySelector(".print__art");
+  art.style.setProperty("--s", p.scale);
+  art.style.setProperty("--x", p.x);
+  art.style.setProperty("--y", p.y);
 }
 
 // gentle paper flutter, played once per hover; never cut short, so no snap on leave
@@ -91,14 +102,32 @@ const FLUTTER = [
   { rotate: "0.4deg", translate: "0 -0.5px", offset: 0.7 },
   { rotate: "0deg", translate: "0 0" },
 ];
-function flutter(img) {
-  if (REDUCED.matches || img.flutter?.playState === "running") return;
-  img.flutter = img.animate(FLUTTER, { duration: 700, easing: "ease-in-out" });
+function flutter(node) {
+  if (REDUCED.matches || node.flutter?.playState === "running") return;
+  node.flutter = node.animate(FLUTTER, { duration: 700, easing: "ease-in-out" });
+}
+
+function printImg(f, alt, eager) {
+  const img = el("img", isGif(f) ? "is-gif" : null);
+  img.src = thumb(f);
+  img.alt = alt;
+  if (!eager) img.loading = "lazy";
+  img.decoding = "async";
+  return img;
 }
 
 function renderGrid() {
   const grid = $("grid");
   const frag = document.createDocumentFragment();
+
+  // 4. now showing: first, since the grid runs from newest to oldest
+  const soon = el("li", "cell cell--soon");
+  const box = el("div", "soon");
+  const top = el("p");
+  top.append(el("span", "soon__dot"), "now showing");
+  box.append(top, el("p", "soon__big", "coming soon"), el("p", null, "a short film poster with Klement"));
+  soon.append(box);
+  frag.append(soon);
 
   prints.forEach((p) => {
     const li = el("li", "cell");
@@ -107,37 +136,22 @@ function renderGrid() {
     btn.type = "button";
     btn.setAttribute("aria-label", `${p.title}${p.year ? ", " + p.year : ""}. Open details`);
 
-    const img = el("img");
-    img.src = thumbOf(p);
-    img.alt = p.title;
-    img.loading = "lazy";
-    img.decoding = "async";
+    const files = filesOf(p);
+    const art = el("span", "print__art");
+    art.style.setProperty("--n", files.length);
+    files.forEach((f) => art.append(printImg(f, files.length > 1 ? "" : p.title)));
 
     const label = el("span", "print__label");
     label.setAttribute("aria-hidden", "true");
     label.append(el("span", null, p.title), el("span", null, [p.format, p.year].filter(Boolean).join(" · ")));
 
-    btn.append(img, label);
+    btn.append(art, label);
     btn.addEventListener("click", () => open(prints.indexOf(p), btn));
-    btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") flutter(img); });
+    btn.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") flutter(art); });
     li.append(btn);
     applyLayout(li, p);
     frag.append(li);
   });
-
-  // 4. now showing
-  const soon = el("li", "cell cell--soon");
-  const box = el("div", "soon");
-  const top = el("p");
-  top.style.margin = "0";
-  top.append(el("span", "soon__dot"), "now showing");
-  const big = el("p", "soon__big", "coming soon");
-  big.style.margin = "0";
-  const sub = el("p", null, "a print with Klement");
-  sub.style.margin = "0";
-  box.append(top, big, sub);
-  soon.append(box);
-  frag.append(soon);
 
   grid.append(frag);
   fadeIn(grid.querySelectorAll(".cell"));
@@ -195,14 +209,18 @@ function show(i) {
   const n = prints.length;
   current = (i + n) % n;
   const p = prints[current];
-
-  const img = $("panel-img");
-  img.src = thumbOf(p); // instant preview, swapped for full size once loaded
-  img.alt = p.title;
-  const full = new Image();
   const idx = current;
-  full.onload = () => { if (current === idx) img.src = full.src; };
-  full.src = fullOf(p);
+
+  const files = filesOf(p);
+  const figure = $("panel-figure");
+  figure.style.setProperty("--n", files.length);
+  figure.replaceChildren(...files.map((f, k) => {
+    const img = printImg(f, files.length > 1 ? `${p.title} (${k + 1} of ${files.length})` : p.title, true);
+    const big = new Image(); // thumbnail first, swapped for full size once loaded
+    big.onload = () => { if (current === idx) img.src = big.src; };
+    big.src = full(f);
+    return img;
+  }));
 
   $("panel-count").textContent = `${String(current + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
   $("panel-title").textContent = p.title;
@@ -214,7 +232,7 @@ function show(i) {
   $("panel").scrollTop = 0;
 
   // warm up neighbours
-  [current - 1, current + 1].forEach((j) => { new Image().src = thumbOf(prints[(j + n) % n]); });
+  [current - 1, current + 1].forEach((j) => filesOf(prints[(j + n) % n]).forEach((f) => { new Image().src = thumb(f); }));
 }
 
 function trapFocus(e) {
@@ -227,7 +245,7 @@ function trapFocus(e) {
 // ---------- edit mode (?edit) ----------
 const SORTABLE_URL = "https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js";
 const FIELD_ORDER = ["file", "source", "title", "year", "format", "orientation",
-  "colSpan", "rowSpan", "scale", "type", "description", "tags"];
+  "colSpan", "rowSpan", "scale", "x", "y", "type", "description", "tags"];
 
 function setupEdit() {
   document.body.classList.add("is-editing");
@@ -235,7 +253,7 @@ function setupEdit() {
   grid.querySelectorAll(".cell:not(.cell--soon)").forEach((li) => li.prepend(editControls(li)));
 
   const bar = el("div", "edit-bar");
-  const hint = el("span", null, "edit mode · drag to reorder");
+  const hint = el("span", null, "edit mode / drag to reorder");
   const exportBtn = el("button", null, "export json");
   exportBtn.type = "button";
   exportBtn.addEventListener("click", exportJson);
@@ -250,34 +268,47 @@ function setupEdit() {
       forceFallback: true, // pointer-based drag: works the same with mouse, trackpad and touch
       draggable: ".cell:not(.cell--soon)",
       filter: ".edit-controls",
-      preventOnFilter: false, // keep the slider and buttons usable
+      preventOnFilter: false, // keep the sliders and buttons usable
       onEnd: () => {
-        grid.append(grid.querySelector(".cell--soon")); // "now showing" stays last
+        grid.prepend(grid.querySelector(".cell--soon")); // "now showing" stays first
         prints = [...grid.querySelectorAll(".cell:not(.cell--soon)")].map((li) => li.print);
       },
     });
   };
-  s.onerror = () => { hint.textContent = "edit mode · could not load SortableJS (offline?)"; };
+  s.onerror = () => { hint.textContent = "edit mode / could not load SortableJS (offline?)"; };
   document.head.append(s);
 }
 
-function editControls(li) {
+function slider(li, key, name, min, max, step, digits) {
   const p = li.print;
-  const box = el("div", "edit-controls");
-
-  const scaleLabel = el("label", null, "scale");
+  const label = el("label", null, name);
   const range = el("input");
-  Object.assign(range, { type: "range", min: 0.6, max: 1, step: 0.01, value: p.scale });
-  range.setAttribute("aria-label", `Scale of ${p.title}`);
-  const out = el("output", null, p.scale.toFixed(2));
+  Object.assign(range, { type: "range", min, max, step, value: p[key] });
+  range.setAttribute("aria-label", `${name} of ${p.title}`);
+  const out = el("output", null, Number(p[key]).toFixed(digits));
   range.addEventListener("input", () => {
-    p.scale = Number(range.value);
-    out.textContent = p.scale.toFixed(2);
+    p[key] = Number(range.value);
+    out.textContent = p[key].toFixed(digits);
     applyLayout(li, p);
   });
-  scaleLabel.append(range, out);
+  range.addEventListener("dblclick", () => { // double-click resets position
+    if (key === "scale") return;
+    range.value = 0;
+    range.dispatchEvent(new Event("input"));
+  });
+  label.append(range, out);
+  return label;
+}
 
-  box.append(scaleLabel, spanToggle(li, "colSpan", "cols"), spanToggle(li, "rowSpan", "rows"));
+function editControls(li) {
+  const box = el("div", "edit-controls");
+  box.append(
+    slider(li, "scale", "scale", 0.6, 1, 0.01, 2),
+    spanToggle(li, "colSpan", "cols"),
+    spanToggle(li, "rowSpan", "rows"),
+    slider(li, "x", "x", -30, 30, 1, 0),
+    slider(li, "y", "y", -30, 30, 1, 0),
+  );
   return box;
 }
 

@@ -12,24 +12,41 @@
 <body>
 
   <header class="hero">
-    <h1 class="hero__title" aria-label="more print">
-      <span aria-hidden="true">more</span>
-      <span aria-hidden="true">print</span>
+    <h1 class="hero__type" aria-label="more print">
+      <span>more print</span>
+      <span aria-hidden="true">more posters</span>
+      <span aria-hidden="true">more flyers</span>
+      <span aria-hidden="true">more editorial</span>
+      <span aria-hidden="true">more merch</span>
+      <span aria-hidden="true">more film</span>
     </h1>
 
-    <aside class="receipt" aria-label="About">
-      <p class="receipt__head">*** more print ***</p>
-      <p class="receipt__meta"><span>receipt nº 0013</span><span id="receipt-date"></span></p>
+    <aside class="receipt" aria-label="About Ninon Moraw">
+      <p class="r-center r-head">more print</p>
+      <p class="r-center">ninon moraw · print &amp; visual research</p>
+      <p class="r-center">malmö / copenhagen</p>
       <hr>
-      <p class="receipt__name">Ninon Moraw</p>
-      <p>print &amp; graphic designer</p>
+      <div class="r-kv"><span>order no.</span><span>since-13</span></div>
+      <div class="r-kv"><span>date</span><span id="receipt-date">→ today</span></div>
+      <div class="r-kv"><span>cashier</span><span>ninon</span></div>
       <hr>
-      <ul class="receipt__items" id="receipt-items"></ul>
+      <div class="r-row r-th"><span>qty</span><span>item</span><span>status</span></div>
+      <div class="r-row"><span>1</span><span>car wash poster<small>hand-drawn, age 13,<br>w/ klement (now director)</small></span><span>✓</span></div>
+      <div id="receipt-categories"></div>
+      <div class="r-row"><span>1</span><span>miff identity<small>grassroots film festival</small></span><span>in progress</span></div>
+      <div class="r-row"><span>1</span><span>short film poster<small>w/ klement</small></span><span>coming soon</span></div>
       <hr>
-      <p class="receipt__total"><span>total</span><span id="receipt-total">…</span></p>
+      <div class="r-kv"><span>formats</span><span>a5 → a1</span></div>
+      <div class="r-kv"><span>references</span><span>always collecting</span></div>
       <hr>
-      <p class="receipt__foot">thank you for looking<br>please come again</p>
-      <p class="receipt__barcode" aria-hidden="true">||| || |||| | || ||| | ||||</p>
+      <div class="r-kv r-total"><span>total</span><span id="receipt-total">…</span></div>
+      <hr>
+      <p class="r-center r-barcode" aria-hidden="true">||| |||| | ||||| || |||| | |||</p>
+      <p class="r-center">keep this receipt.<br>it's proof of taste.</p>
+      <p class="r-links">
+        <a id="receipt-call" href="#" target="_blank" rel="noopener">→ book a call</a>
+        <a id="receipt-pitch" href="#" target="_blank" rel="noopener">→ full portfolio</a>
+      </p>
     </aside>
   </header>
 
@@ -49,9 +66,7 @@
         <button type="button" class="panel__btn" id="panel-close" aria-label="Close">✕</button>
       </div>
     </div>
-    <figure class="panel__figure">
-      <img id="panel-img" alt="">
-    </figure>
+    <figure class="panel__figure" id="panel-figure"></figure>
     <div class="panel__info">
       <h2 class="panel__title" id="panel-title"></h2>
       <p class="panel__year" id="panel-year"></p>

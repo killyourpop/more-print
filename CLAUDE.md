@@ -7,15 +7,17 @@ Audience: a film production company (Bacon). Message: print designer with a real
 MVP live with 8–12 prints; the rest gets added later through data only.
 
 ## sections
-1. hero: off-white background, huge cropped headline "more print" (Neue Machina, black, bleeding
-   off the edges like a type specimen). A green receipt card on top holding a short intro in NeueBit:
-   name, role, line items, "total: x prints since 13" (counts come from prints.json).
+1. hero: layout after inspo 18b9a5f0…: huge stacked Neue Machina lines fill the background
+   ("more print / posters / flyers / editorial / merch / film", bleeding off the edges); a straight (0deg)
+   green receipt sits on the left with a margin, vertically centred. Receipt text is in index.html;
+   category counts, "date [first year] → today" and the total are filled from prints.json
+   (counted per image). Its "book a call" / "full portfolio" links open in a new tab.
 2. grid: light grey 4:5 cells, each print centered with a soft shadow. A cell spans 1–2 columns
    and 1–2 rows (colSpan/rowSpan). How big the print sits in its cell = "scale" (0.6–1.0).
    No dense packing: JSON order is kept, so a 2-column cell at the end of a row leaves a gap.
 3. side panel: click a print → panel on the right with the print large, title, year,
    description, tags ("film" tag gets highlighted). Prev/next, close, Esc, arrow keys. Full screen on mobile.
-4. now showing: last cell, "coming soon: a print with Klement".
+4. now showing: first cell (grid runs newest → oldest), "coming soon: a short film poster with Klement".
 5. footer: email, book a call, portfolio (LINKS at the top of main.js).
 
 ## interaction
@@ -27,8 +29,8 @@ MVP live with 8–12 prints; the rest gets added later through data only.
 
 ## edit mode (?edit in the URL)
 - Visitors never get it: the controls are only built and SortableJS (CDN) only loaded with ?edit.
-- Drag cells to reorder (the "now showing" cell stays last); per-cell scale slider and 1/2 toggles
-  for cols and rows; "export json" downloads prints.json in the current order.
+- Drag cells to reorder (the "now showing" cell stays first); per-cell scale slider, 1/2 toggles
+  for cols and rows, x/y position sliders (-30…30 % of the cell, double-click resets); "export json" downloads prints.json in the current order.
 - Workflow: run a local server, open /?edit, arrange, export, replace prints.json, commit, push.
 
 ## type
@@ -43,6 +45,10 @@ prints.json, one entry per print, order in the JSON = order on the page:
 { "file": "01-carwash.webp", "source": "carwash/IMG_0758.JPG", "title": "", "year": 2005,
   "format": "A4", "orientation": "portrait", "colSpan": 1, "rowSpan": 1, "scale": 0.68,
   "type": "poster", "description": "", "tags": [] }
+- "file"/"source" can be lists to put several images in one cell (e.g. a poster pair).
+- "x"/"y" shift the print inside its cell (% of the cell, default 0).
+- GIFs get no shadow; transparent PNGs keep their alpha and get a shape-following shadow.
+- Order: newest first.
 - Missing layout fields get defaults: colSpan = old "span" or 1, rowSpan = 1,
   scale = by format (A0 .96, A1 .9, A2 .84, A3 .76, A4 .68, A5 .6; SCALE in main.js).
 - "source" is the path inside /raw. "type" is poster | flyer | editorial | stationery | packaging | merch
