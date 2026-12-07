@@ -8,7 +8,9 @@
     "orientation": "portrait",
     "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.76,
+    "scale": 0.87,
+    "x": 0,
+    "y": 9,
     "type": "poster",
     "description": "A little less buying, a lot more together. Poster for a degrowth community week.",
     "tags": [
@@ -25,8 +27,10 @@
     "format": null,
     "orientation": "portrait",
     "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.7,
+    "rowSpan": 2,
+    "scale": 0.99,
+    "x": 0,
+    "y": -6,
     "type": "flyer",
     "description": "Oversized receipt flyer tallying the real cost of a new toy, for a Give Give swap at STPLN.",
     "tags": [
@@ -36,15 +40,36 @@
     ]
   },
   {
-    "file": "31-gg-stamp-card.webp",
-    "source": "gg stamp card mixed format/STAMP CARD#2_ENGLISH.png",
+    "file": "13-collage.webp",
+    "source": "collage/collage_poire 1.png",
+    "title": "Collage",
+    "year": null,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.84,
+    "x": 0,
+    "y": 7,
+    "type": "poster",
+    "description": "Cut-and-paste collage on paper.",
+    "tags": [
+      "collage",
+      "handmade"
+    ]
+  },
+  {
+    "file": "31-gg-stamp-card.gif",
+    "source": "gg stamp card mixed format/stamp-card-flip.gif",
     "title": "Sort, trade, play, repeat",
     "year": null,
     "format": null,
     "orientation": "landscape",
     "colSpan": 2,
     "rowSpan": 1,
-    "scale": 0.7,
+    "scale": 1,
+    "x": 0,
+    "y": 0,
     "type": "stationery",
     "description": "Loyalty stamp card for Give Give toy swaps.",
     "tags": [
@@ -60,30 +85,15 @@
     "format": null,
     "orientation": "landscape",
     "colSpan": 2,
-    "rowSpan": 1,
-    "scale": 0.7,
+    "rowSpan": 2,
+    "scale": 1,
+    "x": -3,
+    "y": -27,
     "type": "stationery",
     "description": "Business card for Give Give, co-founded by Ninon.",
     "tags": [
       "business card",
       "Give Give"
-    ]
-  },
-  {
-    "file": "13-collage.webp",
-    "source": "collage/collage_poire 1.png",
-    "title": "Collage",
-    "year": null,
-    "format": null,
-    "orientation": "portrait",
-    "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.7,
-    "type": "poster",
-    "description": "Cut-and-paste collage on paper.",
-    "tags": [
-      "collage",
-      "handmade"
     ]
   },
   {
@@ -94,14 +104,36 @@
     "format": null,
     "orientation": "portrait",
     "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.7,
+    "rowSpan": 2,
+    "scale": 1,
+    "x": 0,
+    "y": -16,
     "type": "packaging",
     "description": "Milk carton redesign pitched to Oatly.",
     "tags": [
       "packaging",
       "Oatly",
       "pitch"
+    ]
+  },
+  {
+    "file": "10-swap-toys.webp",
+    "source": "gg stpnln A3/STPLN_POSTER_A2_CONFIRMED.jpg",
+    "title": "Monthly swap toys at STPLN",
+    "year": null,
+    "format": "A3",
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.86,
+    "x": 0,
+    "y": 9,
+    "type": "poster",
+    "description": "Event poster for Give Give's monthly toy swap at STPLN, Malmö.",
+    "tags": [
+      "A3",
+      "illustration",
+      "Give Give"
     ]
   },
   {
@@ -113,7 +145,9 @@
     "orientation": "portrait",
     "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.76,
+    "scale": 0.82,
+    "x": 0,
+    "y": 0,
     "type": "poster",
     "description": "Launch poster for Latte Pappa: a free latte for that tired guy at daycare.",
     "tags": [
@@ -129,9 +163,11 @@
     "year": null,
     "format": "A1",
     "orientation": "portrait",
-    "colSpan": 2,
+    "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.9,
+    "scale": 1,
+    "x": 0,
+    "y": -3,
     "type": "merch",
     "description": "Caps and campaign for Latte Pappa.",
     "tags": [
@@ -141,21 +177,23 @@
     ]
   },
   {
-    "file": "10-swap-toys.webp",
-    "source": "gg stpnln A3/STPLN_POSTER_A2_CONFIRMED.jpg",
-    "title": "Monthly swap toys at STPLN",
+    "file": "08-kroki.webp",
+    "source": "kroki poster/kroki.png",
+    "title": "Kroki night",
     "year": null,
     "format": "A3",
     "orientation": "portrait",
     "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.76,
+    "scale": 0.82,
+    "x": 0,
+    "y": 7,
     "type": "poster",
-    "description": "Event poster for Give Give's monthly toy swap at STPLN, Malmö.",
+    "description": "Poster for a life drawing night in Malmö.",
     "tags": [
       "A3",
-      "illustration",
-      "Give Give"
+      "drawing + type",
+      "Kroki"
     ]
   },
   {
@@ -173,12 +211,35 @@
     "orientation": "portrait",
     "colSpan": 2,
     "rowSpan": 1,
-    "scale": 0.7,
+    "scale": 0.91,
+    "x": 0,
+    "y": 0,
     "type": "poster",
     "description": "Event graphics for Mashup's networking nights in Stockholm.",
     "tags": [
       "type",
       "Mashup"
+    ]
+  },
+  {
+    "file": "09-oatly.gif",
+    "source": "oatly post card A5/oatly post card A5.gif",
+    "title": "Dairytales",
+    "year": null,
+    "format": "A5",
+    "orientation": "landscape",
+    "colSpan": 2,
+    "rowSpan": 2,
+    "scale": 1,
+    "x": -1,
+    "y": -24,
+    "type": "flyer",
+    "description": "Postcard series pitched to Oatly.",
+    "tags": [
+      "A5",
+      "collage",
+      "Oatly",
+      "pitch"
     ]
   },
   {
@@ -190,7 +251,9 @@
     "orientation": "portrait",
     "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.76,
+    "scale": 0.85,
+    "x": 0,
+    "y": 10,
     "type": "poster",
     "description": "Event poster for the beVisioneers community.",
     "tags": [
@@ -208,7 +271,9 @@
     "orientation": "portrait",
     "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.76,
+    "scale": 0.85,
+    "x": 0,
+    "y": 11,
     "type": "poster",
     "description": "Event poster for Climate Launchpad at Zukunft.Gründen, Nürtingen.",
     "tags": [
@@ -219,43 +284,6 @@
     "trim": true
   },
   {
-    "file": "09-oatly.gif",
-    "source": "oatly post card A5/oatly post card A5.gif",
-    "title": "Dairytales",
-    "year": null,
-    "format": "A5",
-    "orientation": "landscape",
-    "colSpan": 2,
-    "rowSpan": 1,
-    "scale": 0.6,
-    "type": "flyer",
-    "description": "Postcard series pitched to Oatly.",
-    "tags": [
-      "A5",
-      "collage",
-      "Oatly",
-      "pitch"
-    ]
-  },
-  {
-    "file": "08-kroki.webp",
-    "source": "kroki poster/kroki.png",
-    "title": "Kroki night",
-    "year": null,
-    "format": "A3",
-    "orientation": "portrait",
-    "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.76,
-    "type": "poster",
-    "description": "Poster for a life drawing night in Malmö.",
-    "tags": [
-      "A3",
-      "drawing + type",
-      "Kroki"
-    ]
-  },
-  {
     "file": "07-survie.gif",
     "source": "sur(vival) tome 1 A5/survie-flipthrough-v2.gif",
     "title": "Sur(vie), tome I",
@@ -263,8 +291,10 @@
     "format": "A5",
     "orientation": "landscape",
     "colSpan": 2,
-    "rowSpan": 1,
-    "scale": 0.6,
+    "rowSpan": 2,
+    "scale": 1,
+    "x": 0,
+    "y": -21,
     "type": "editorial",
     "description": "Self-published A5 booklet, shown as a flip-through.",
     "tags": [
@@ -283,6 +313,8 @@
     "colSpan": 2,
     "rowSpan": 1,
     "scale": 0.7,
+    "x": 0,
+    "y": -22,
     "type": "merch",
     "description": "Product sticker for Storvix.",
     "tags": [
@@ -297,31 +329,16 @@
     "year": 2021,
     "format": null,
     "orientation": "landscape",
-    "colSpan": 2,
+    "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.7,
+    "scale": 0.95,
+    "x": 0,
+    "y": -7,
     "type": "flyer",
     "description": "Invitation for a Storvix networking event at Ideon Science Park, Lund.",
     "tags": [
       "invite",
       "Storvix"
-    ]
-  },
-  {
-    "file": "20-the-conference.webp",
-    "source": "the conference/Untitled_Artwork 1.jpg",
-    "title": "The conference",
-    "year": null,
-    "format": null,
-    "orientation": "portrait",
-    "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.7,
-    "type": "poster",
-    "description": "Poster with hand-lettered title over event photography.",
-    "tags": [
-      "lettering",
-      "photo"
     ]
   },
   {
@@ -331,9 +348,11 @@
     "year": 2019,
     "format": null,
     "orientation": "landscape",
-    "colSpan": 2,
+    "colSpan": 1,
     "rowSpan": 1,
     "scale": 0.7,
+    "x": 0,
+    "y": -16,
     "type": "stationery",
     "description": "Business card for Pôle emploi's L'Ampli programme.",
     "tags": [
@@ -354,15 +373,36 @@
     "year": 2019,
     "format": "A0",
     "orientation": "portrait",
-    "colSpan": 2,
+    "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.96,
+    "scale": 1,
+    "x": 0,
+    "y": 0,
     "type": "poster",
     "description": "A pair of A0 posters for Pôle emploi's L'Ampli programme.",
     "tags": [
       "A0",
       "vector",
       "Pôle emploi"
+    ]
+  },
+  {
+    "file": "20-the-conference.webp",
+    "source": "the conference/Untitled_Artwork 1.jpg",
+    "title": "The conference",
+    "year": null,
+    "format": null,
+    "orientation": "portrait",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "x": 0,
+    "y": -1,
+    "type": "poster",
+    "description": "Poster with hand-lettered title over event photography.",
+    "tags": [
+      "lettering",
+      "photo"
     ]
   },
   {
@@ -373,14 +413,35 @@
     "format": null,
     "orientation": "landscape",
     "colSpan": 2,
-    "rowSpan": 1,
-    "scale": 0.7,
+    "rowSpan": 2,
+    "scale": 1,
+    "x": 0,
+    "y": -17,
     "type": "editorial",
     "description": "Folded map leaflet for young visitors of CAPC Bordeaux.",
     "tags": [
       "leaflet",
       "illustration",
       "CAPC"
+    ]
+  },
+  {
+    "file": "15-la-poste-tasse.webp",
+    "source": "la poste poster/la poste_poster.png",
+    "title": "Alors ? On boit la tasse ?",
+    "year": 2018,
+    "format": null,
+    "orientation": "landscape",
+    "colSpan": 1,
+    "rowSpan": 1,
+    "scale": 0.7,
+    "x": 0,
+    "y": 0,
+    "type": "poster",
+    "description": "Poster for La Poste Solutions Business.",
+    "tags": [
+      "type",
+      "La Poste"
     ]
   },
   {
@@ -391,8 +452,10 @@
     "format": "A5",
     "orientation": "portrait",
     "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.6,
+    "rowSpan": 2,
+    "scale": 1,
+    "x": 0,
+    "y": -7,
     "type": "editorial",
     "description": "Printed internship report, A5, shown as a flip-through.",
     "tags": [
@@ -402,19 +465,22 @@
     ]
   },
   {
-    "file": "15-la-poste-tasse.webp",
-    "source": "la poste poster/la poste_poster.png",
-    "title": "Alors ? On boit la tasse ?",
+    "file": "04-la-poste-2050.webp",
+    "source": "la poste future lab A1/A0 GROUPE 2 - LA POSTE.pdf",
+    "title": "T'es où en 2050 ?",
     "year": 2018,
-    "format": null,
-    "orientation": "landscape",
-    "colSpan": 2,
+    "format": "A1",
+    "orientation": "portrait",
+    "colSpan": 1,
     "rowSpan": 1,
-    "scale": 0.7,
+    "scale": 0.9,
+    "x": 0,
+    "y": 10,
     "type": "poster",
-    "description": "Poster for La Poste Solutions Business.",
+    "description": "Large-format poster for La Poste's future lab, imagining the local post office in 2050.",
     "tags": [
-      "type",
+      "A1",
+      "illustration",
       "La Poste"
     ]
   },
@@ -425,33 +491,17 @@
     "year": 2018,
     "format": "A3",
     "orientation": "portrait",
-    "colSpan": 1,
-    "rowSpan": 1,
-    "scale": 0.76,
+    "colSpan": 2,
+    "rowSpan": 2,
+    "scale": 1,
+    "x": 0,
+    "y": -6,
     "type": "poster",
     "description": "Exhibition poster for CAPC Bordeaux.",
     "tags": [
       "A3",
       "3D + type",
       "CAPC"
-    ]
-  },
-  {
-    "file": "04-la-poste-2050.webp",
-    "source": "la poste future lab A1/A0 GROUPE 2 - LA POSTE.pdf",
-    "title": "T'es où en 2050 ?",
-    "year": 2018,
-    "format": "A1",
-    "orientation": "portrait",
-    "colSpan": 2,
-    "rowSpan": 1,
-    "scale": 0.9,
-    "type": "poster",
-    "description": "Large-format poster for La Poste's future lab, imagining the local post office in 2050.",
-    "tags": [
-      "A1",
-      "illustration",
-      "La Poste"
     ]
   },
   {
@@ -464,6 +514,8 @@
     "colSpan": 1,
     "rowSpan": 1,
     "scale": 0.68,
+    "x": 0,
+    "y": 0,
     "type": "poster",
     "description": "Campaign poster introducing the new student union team.",
     "tags": [
@@ -482,6 +534,8 @@
     "colSpan": 1,
     "rowSpan": 1,
     "scale": 0.68,
+    "x": 0,
+    "y": 0,
     "type": "poster",
     "description": "Linocut, carved and printed by hand in red ink.",
     "tags": [
@@ -499,6 +553,8 @@
     "colSpan": 1,
     "rowSpan": 1,
     "scale": 0.7,
+    "x": 0,
+    "y": 0,
     "type": "editorial",
     "description": "Hand-drawn cover artwork.",
     "tags": [
@@ -516,6 +572,8 @@
     "colSpan": 1,
     "rowSpan": 1,
     "scale": 0.68,
+    "x": 0,
+    "y": 0,
     "type": "poster",
     "description": "Hand-drawn poster for a youth car-wash fundraiser, made at 13 with Klement. The first print, and the first collaboration.",
     "tags": [

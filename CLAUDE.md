@@ -74,3 +74,8 @@ prints.json, one entry per print, order in the JSON = order on the page:
 ## tech
 Plain HTML + CSS + vanilla JS (index.html, style.css, main.js), no framework, no build step for the site.
 Local preview: `python3 -m http.server 4173`. Deploy: GitHub → Vercel (static). Raw sources are git/vercel-ignored.
+
+## writing texts
+`python3 scripts/descriptions.py export` writes prints.csv (title, year, format, type, tags, description);
+edit it in a spreadsheet, then `python3 scripts/descriptions.py import` copies the texts back into prints.json.
+Layout fields are never touched.
