@@ -104,7 +104,6 @@ body.is-locked { overflow: hidden; }
 .r-row small { display: block; font-size: 16px; line-height: .9; opacity: .75; }
 .r-th { opacity: .7; }
 .r-total { align-items: baseline; }
-.r-total span:first-child { font-size: 20px; }
 .r-note { margin-top: 4px !important; }
 .r-barcode { font-size: 34px; letter-spacing: -1px; margin: 14px 0 8px !important; transform: scaleY(1.5); }
 .r-links { display: flex; justify-content: space-between; gap: 12px; }
